@@ -77,3 +77,44 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "c", "cpp", "h", "hpp" },
   callback = set_cpp_keymaps,
 })
+
+-- Disable bold font across all highlight groups
+vim.api.nvim_create_autocmd('ColorScheme', {
+  pattern = '*',
+  callback = function()
+    local groups = vim.fn.getcompletion('', 'highlight')
+    for _, group in ipairs(groups) do
+      local hi = vim.api.nvim_get_hl(0, { name = group, create = false })
+      if hi and hi.bold then
+        vim.api.nvim_set_hl(0, group, { bold = false })
+      end
+    end
+  end,
+})
+
+-- Configure Netrw to look like a sidebar
+vim.g.netrw_banner = 0       -- Hide the top banner help text
+vim.g.netrw_liststyle = 3    -- Use tree-style view
+vim.g.netrw_winsize = 25     -- Set sidebar width to 25% of the screen
+
+-- Toggle function to simulate a sidebar
+local function toggle_netrw()
+  local netrw_buf_found = false
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[buf].filetype == "netrw" then
+      netrw_buf_found = true
+      break
+    end
+  end
+
+  if netrw_buf_found then
+    vim.cmd('Lexplore') -- Closes if already open
+  else
+    vim.cmd('Lexplore') -- Opens if closed
+  end
+end
+
+-- Map 'Space + e' to toggle Netrw
+vim.g.mapleader = " "
+vim.keymap.set('n', '<leader>e', toggle_netrw, { desc = 'Toggle Netrw Sidebar' })
+

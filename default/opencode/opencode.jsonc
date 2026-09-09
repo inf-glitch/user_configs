@@ -1,5 +1,3 @@
-// first try installing (ctx-mode) via bum
-
 {
   "$schema": "https://opencode.ai/config.json",
   "plugin": ["context-mode"],
@@ -8,18 +6,18 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "llama-server (local)",
       "options": {
-        "baseURL": "http://127.0.0.1:8080"
+        "baseURL": "http://127.0.0.1:8080/completion"
       },
       "models": {
         "your-model-name": {
-          "name": "Gemma4-31B",
+          "name": "gemma4",
           "modalities": {
             "input": ["text"],
             "output": ["text"]
           },
           "limit": {
-            "context": 32384,
-            "output": 2048
+            "context": 131072 ,
+            "output": 8192
           }
         }
       }
