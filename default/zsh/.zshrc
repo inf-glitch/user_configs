@@ -15,6 +15,8 @@ HISTSIZE=1000
 SAVEHIST=1000
 HISTFILE=~/.zsh_history
 
+WORDCHARS=''
+
 # Use modern completion system
 autoload -Uz compinit
 compinit
@@ -22,7 +24,13 @@ compinit
 # Starship Prompt Engine
 # install:
 # curl -sS https://starship.rs/install.sh | sh
-eval "$(starship init zsh)"
+# eval "$(starship init zsh)"
+
+# prmt Engine:
+# cargo install prmt
+setopt PROMPT_SUBST
+# PROMPT='$(prmt --shell zsh --code $? "{path:#5ef1ff.bold:s}{git:#bd93f9.bold:: on }\n {ok:#50fa7b.bold}{fail:#ff5555.bold} ")'
+PROMPT='$(prmt --shell zsh --code $? "{path:#5ef1ff.bold:s} {git:#ff50e9.bold::on  }\n{ok:#50fa7b.bold}{fail:#ff5555.bold} ")'
 
 export EDITOR=nvim
 
@@ -57,14 +65,14 @@ bindkey '^N' down-line-or-beginning-search
 bindkey '^[[Z' reverse-menu-complete
 
 # apt
-alias ai='sudo apt install'
-alias apd='sudo apt update'
-alias apg='sudo apt upgrade'
-alias ar='sudo apt remove'
-alias ap='sudo apt purge'
+alias install='sudo apt install'
+alias update='sudo apt update'
+alias upgrade='sudo apt upgrade'
+alias remove='sudo apt remove'
+alias purge='sudo apt purge'
 
 # cd
-setopt auto_cd
+# setopt auto_cd
 alias ...='../..'
 alias ....='../../..'
 alias .....='../../../..'
@@ -84,3 +92,14 @@ alias grep='grep --color=auto'
 alias glog='git log --graph'
 
 . ~/.cargo/env
+
+# nvcc
+export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+
+# Added by codebase-memory-mcp install
+export PATH="/home/rdi/.local/bin:$PATH"
+
+alias oc="opencode"
+
+export NINJA_STATUS="$(printf "\e[32m[%%f/%%t]\e[0m ")"
