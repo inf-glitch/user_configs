@@ -1,0 +1,54 @@
+Xcursor.size: 40
+! Xft.hintstyle: hintnone
+Xft.dpi: 94
+
+! Font configuration
+URxvt.font: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
+URxvt.boldFont: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
+! URxvt.Font: xft:Fira Code:weight=bold:size=12:antialias=true
+! URxvt.boldFont: xft:Fira Code:weight=bold:size=12:antialias=true
+URxvt.letterSpace: -1
+URxvt.lineSpace: 2
+
+! Hide the cursor while typing
+URxvt.pointerBlank: true
+URxvt.cursorBlink: false
+
+! UI tweaks
+URxvt.scrollBar: false
+URxvt.internalBorder: 8
+
+! Scroll settings
+URxvt.scrollTtyOutput: false
+URxvt.scrollWithBuffer: true
+URxvt.scrollTtyKeypress: true
+
+! Colors synced from xfce4-terminal (xfconf channel xfce4-terminal)
+URxvt.background: #000000
+URxvt.foreground: #46e246
+URxvt.cursorColor: #46e246
+
+! Black
+URxvt.color0:  #000000
+URxvt.color8:  #555555
+! Red
+URxvt.color1:  #aa0000
+URxvt.color9:  #ff5555
+! Green
+URxvt.color2:  #62a0ea
+URxvt.color10: #1c71d8
+! Yellow
+URxvt.color3:  #aa5500
+URxvt.color11: #ffff55
+! Blue
+URxvt.color4:  #0000aa
+URxvt.color12: #5555ff
+! Magenta
+URxvt.color5:  #aa00aa
+URxvt.color13: #ff55ff
+! Cyan
+URxvt.color6:  #00aaaa
+URxvt.color14: #55ffff
+! White
+URxvt.color7:  #aaaaaa
+URxvt.color15: #deddda
