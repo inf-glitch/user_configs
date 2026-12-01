@@ -13,7 +13,7 @@ set $mod Mod1
 # exec --no-startup-id xinput set-prop 'pointer: USB OPTICAL MOUSE' 'libinput Accel Profile Enabled' 0 1
 # exec --no-startup-id xinput set-prop 'pointer: USB OPTICAL MOUSE' 'libinput Accel Speed' -0.45 # set via xorg.conf
 # keyboard
-exec_always --no-startup-id xset r rate 170 38
+exec_always --no-startup-id xset r rate 190 38
 
 exec_always --no-startup-id "setxkbmap -option 'grp:win_space_toggle' -layout us,diktor -variant colemak,"
 
@@ -29,7 +29,7 @@ exec_always --no-startup-id xautolock -time 10 -locker 'physlock -m -p "	( 0 _ #
 # exec --no-startup-id pipewire
 
 # background
-exec feh --bg-fill /usr/share/backgrounds/Rainbow_lightbulb_by_Daniel_Micallef.png
+exec_always feh --bg-fill /usr/share/backgrounds/snow-pine-forest.png
 
 # screenshot
 exec --no-startup-id xfce4-clipman
@@ -37,10 +37,11 @@ bindsym Mod4+Shift+s exec xfce4-screenshooter -r
 # window decoration
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango: JetBrains Mono NL 11
+font pango: monospace 9
+# font pango: monospace bold 9
 
 gaps inner 5
-gaps outer 5
+# gaps outer 5
 
 default_border pixel 2
 
@@ -85,7 +86,8 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec xfce4-terminal
+bindsym $mod+Return exec i3-sensible-terminal
+# bindsym $mod+Return exec xfce4-terminal
 
 # explorer
 bindsym Mod4+e exec thunar

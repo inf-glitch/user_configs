@@ -73,9 +73,10 @@ alias purge='sudo apt purge'
 
 # cd
 # setopt auto_cd
-alias ...='../..'
-alias ....='../../..'
-alias .....='../../../..'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias .....='cd ../../../..'
 
 # ls
 alias ls='ls --color=auto'
@@ -103,3 +104,10 @@ export PATH="/home/rdi/.local/bin:$PATH"
 alias oc="opencode"
 
 export NINJA_STATUS="$(printf "\e[32m[%%f/%%t]\e[0m ")"
+
+# bun completions
+[ -s "/home/rdi/.bun/_bun" ] && source "/home/rdi/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
