@@ -1,9 +1,10 @@
 Xcursor.size: 40
-! Xft.hintstyle: hintnone
+Xft.hintstyle: hintnone
 Xft.dpi: 94
 
 ! Font configuration
-URxvt.font: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
+URxvt.font: xft:CaskaydiaMono NF:size=12:antialias=true
+! URxvt.font: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
 URxvt.boldFont: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
 ! URxvt.Font: xft:Fira Code:weight=bold:size=12:antialias=true
 ! URxvt.boldFont: xft:Fira Code:weight=bold:size=12:antialias=true
@@ -52,3 +53,8 @@ URxvt.color14: #55ffff
 ! White
 URxvt.color7:  #aaaaaa
 URxvt.color15: #deddda
+
+! Scroll bindings (20 - num of lines)
+URxvt.keysym.Shift-M-U: command:\033]720;20\007
+URxvt.keysym.Shift-M-D: command:\033]721;20\007
+
