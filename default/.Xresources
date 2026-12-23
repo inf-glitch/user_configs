@@ -3,7 +3,10 @@ Xft.hintstyle: hintnone
 Xft.dpi: 94
 
 ! Font configuration
-URxvt.font: xft:CaskaydiaMono NF:size=12:antialias=true
+URxvt.font: xft:CaskaydiaMono NF:size=12:antialias=true,\
+            xft:DejaVu Sans:size=12,\
+            xft:Noto Sans Symbols 2:size=12
+
 ! URxvt.font: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
 URxvt.boldFont: xft:CaskaydiaMono NF:weight=bold:size=12:antialias=true
 ! URxvt.Font: xft:Fira Code:weight=bold:size=12:antialias=true
@@ -36,7 +39,7 @@ URxvt.color8:  #555555
 URxvt.color1:  #aa0000
 URxvt.color9:  #ff5555
 ! Green
-URxvt.color2:  #62a0ea
+URxvt.color2:  #56EB14
 URxvt.color10: #1c71d8
 ! Yellow
 URxvt.color3:  #aa5500
